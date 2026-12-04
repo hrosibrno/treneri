@@ -289,21 +289,21 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-bet
   <div class="wrap">
     <a class="brand" href="#top">HROŠI <span>BRNO</span></a>
     <nav class="nav" id="nav">
-      <a href="#program">PROGRAM</a>
-      <a href="#uvod">INTRO</a>
-      <a href="#vzdelavani">EDUCATION</a>
-      <a href="#povinnosti">DUTIES</a>
-      <a href="#terminy">DATES</a>
-      <a href="#klub">FACILITY</a>
-      <a href="#napsali">YOUR FEEDBACK</a>
-      <a href="#daniel">PROSPECT</a>
-      <a href="#koncepce">CURRICULUM</a>
-      <a href="#john">SOCIAL MEDIA</a>
-      <a href="#vystup">OUTPUT</a>
-      <a href="#podklady">DOCUMENTS</a>
+      <a href="#program" data-goatcounter-click="menu-program">PROGRAM</a>
+      <a href="#uvod" data-goatcounter-click="menu-uvod">INTRO</a>
+      <a href="#vzdelavani" data-goatcounter-click="menu-vzdelavani">EDUCATION</a>
+      <a href="#povinnosti" data-goatcounter-click="menu-povinnosti">DUTIES</a>
+      <a href="#terminy" data-goatcounter-click="menu-terminy">DATES</a>
+      <a href="#klub" data-goatcounter-click="menu-klub">FACILITY</a>
+      <a href="#napsali" data-goatcounter-click="menu-napsali">YOUR FEEDBACK</a>
+      <a href="#daniel" data-goatcounter-click="menu-daniel">PROSPECT</a>
+      <a href="#koncepce" data-goatcounter-click="menu-koncepce">CURRICULUM</a>
+      <a href="#john" data-goatcounter-click="menu-john">SOCIAL MEDIA</a>
+      <a href="#vystup" data-goatcounter-click="menu-vystup">OUTPUT</a>
+      <a href="#podklady" data-goatcounter-click="menu-podklady">DOCUMENTS</a>
     </nav>
     <div class="tools">
-      <a class="btn sm lang" href="https://treneri.hipposbrno.cz/" title="Česká verze">CZ</a>
+      <a class="btn sm lang" data-goatcounter-click="prepnuti-jazyka" href="https://treneri.hipposbrno.cz/" title="Česká verze">CZ</a>
       <button class="btn sm hb" id="undoBtn" title="Undo">↶ Undo</button>
       <button class="btn sm hb" id="redoBtn" title="Redo">Redo ↷</button>
       <span class="saved" id="saved">saved</span>
@@ -524,16 +524,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-bet
       <h3>Export</h3>
       <p style="margin:10px 0 16px">The output includes the curriculum, your feedback, parked topics, notes and accounts.</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <button class="btn y" id="exHtml">Download output (HTML, print to PDF)</button>
-        <button class="btn" id="exMd">Copy as text</button>
-        <button class="btn" id="exCsv">Download curriculum (CSV for Sheets)</button>
+        <button class="btn y" id="exHtml" data-goatcounter-click="export-exHtml">Download output (HTML, print to PDF)</button>
+        <button class="btn" id="exMd" data-goatcounter-click="export-exMd">Copy as text</button>
+        <button class="btn" id="exCsv" data-goatcounter-click="export-exCsv">Download curriculum (CSV for Sheets)</button>
       </div>
     </div>
     <div class="card">
       <h3>Backup of notes</h3>
       <p style="margin:10px 0 16px">Notes are saved in this browser on this device only. Download a backup at the start and end of the clinic.</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <button class="btn" id="bkSave">Download backup (.json)</button>
+        <button class="btn" id="bkSave" data-goatcounter-click="export-bkSave">Download backup (.json)</button>
         <button class="btn ghost" id="bkLoad">Load backup</button>
         <button class="btn ghost" id="bkReset">Reset to default data</button>
         <input type="file" id="bkFile" accept=".json,application/json" hidden>
@@ -554,7 +554,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-bet
 <section class="s" id="podklady"><div class="wrap">
   <div class="shead"><h2>DOCUMENTS</h2><span class="who">presentations and documents · updated as we go</span></div>
   <div class="card">
-    <p style="margin:0 0 14px"><a href="https://drive.google.com/drive/folders/18BeAuRU4NRErBqR0NiSvS-rOyxbRhClt" target="_blank" rel="noopener" style="font-weight:800">Open the Google Drive folder ↗</a></p>
+    <p style="margin:0 0 14px"><a href="https://drive.google.com/drive/folders/18BeAuRU4NRErBqR0NiSvS-rOyxbRhClt" target="_blank" rel="noopener" style="font-weight:800" data-goatcounter-click="slozka-podklady">Open the Google Drive folder ↗</a></p>
     <iframe class="drive" src="https://drive.google.com/embeddedfolderview?id=18BeAuRU4NRErBqR0NiSvS-rOyxbRhClt#list" title="Documents for coaches" loading="lazy"></iframe>
   </div>
 </div></section>
@@ -1451,6 +1451,13 @@ function renderAll(){
 }
 load();last=content(S);renderAll();updHist();
 document.getElementById('undoBtn').onclick=undo;document.getElementById('redoBtn').onclick=redo;
+</script>
+<script>
+/* GoatCounter – počítá jen na treneri.hipposbrno.cz, ne v souboru ani v náhledu */
+if(/(^|\.)hipposbrno\.cz$/.test(location.hostname)){
+  const g=document.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';
+  g.setAttribute('data-goatcounter','https://hrosibrno.goatcounter.com/count');document.body.appendChild(g);
+}
 </script>
 </body>
 </html>
