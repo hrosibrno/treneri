@@ -336,6 +336,10 @@ iframe.drive{width:100%;height:460px;border:0;border-radius:8px;background:#F5F8
   .padd{grid-template-columns:1fr}
   .timer{right:10px;bottom:10px}
 }
+.who-card{border-left:8px solid var(--sky)}
+.who-card .elist{columns:2;column-gap:40px}
+.who-card .elist li{break-inside:avoid;border-top:0;border-bottom:1px solid #EEF0F2}
+@media (max-width:900px){.who-card .elist{columns:1}}
 textarea.notes{width:100%;min-height:120px;border:2px dashed var(--line);border-radius:10px;padding:12px 16px;background:#fff;color:var(--navy);resize:vertical;font-size:19px}
 textarea.notes:focus{outline:none;border-color:var(--navy);border-style:solid}
 
@@ -472,6 +476,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-bet
       <h3 style="margin-top:26px">Health and safety</h3><ul class="elist" data-list="zdravi"></ul>
     </div>
     <div class="card duty all"><h3>All coaches</h3><ul class="elist" data-list="vsichni"></ul></div>
+  </div>
+  <div class="card who-card" style="margin-top:16px">
+    <h3>Who to ask</h3>
+    <ul class="elist" data-list="kontakty" data-bold="1"></ul>
   </div>
 </div></section>
 
@@ -793,7 +801,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-bet
   <div class="grid g2">
     <div class="card">
       <h3>What it is about</h3>
-      <p style="margin:12px 0 0">Prospect program for the offseason and the 2027 season: who it is for, what it includes and how it connects to the teams.</p>
+      <p style="margin:12px 0 0">From U15 we select players with potential for the Hroši Extraliga team: <b>20 players</b> (16 position players, 4 pitchers). Shorter, more frequent blocks instead of long practices: hitting 5–6× a week for 45 minutes, plus pitching with TrackMan and an individual gym program. Workload and injuries are tracked in XPS.</p>
+      <p style="margin:12px 0 0"><a href="https://drive.google.com/file/d/1RdDW5xM3DroZqhtWFB4-298C_EBOq5jj/view" target="_blank" rel="noopener" style="font-weight:800" data-goatcounter-click="prospect-pdf">Full presentation (PDF, Czech) ↗</a></p>
     </div>
     <div class="card"><h3>Notes and questions from the discussion</h3><textarea class="notes" data-note="daniel" placeholder="Questions, decisions, tasks…"></textarea></div>
   </div>
@@ -1152,7 +1161,7 @@ const DEFAULT = {
    '**Attendance in KIS** – players and assistants',
    'Cleans up the field after practice, players can help',
    '**Communication with parents:** rosters, team splits, performance and attendance, club events, timely info about games and tournaments',
-   '**When absent**, hands the required tasks to a named assistant',
+   '**Practice always goes ahead.** When the head coach can’t make it, they arrange a substitute and hand the required tasks to a named assistant.',
    'Makes sure there are enough coaches when assistants are missing',
    'When needed, communicates with the regional manager and handles their requests',
    'Game scoresheets in the region from U13 [[check: what exactly this means]]',
@@ -1177,6 +1186,11 @@ const DEFAULT = {
    'Loyal to the club and to other coaches',
    'Keeps learning: new trends, technology',
    'Keeps things tidy'],
+  kontakty:[
+   'Coaching matters U10–U13 – Kuca',
+   'Coaching matters U15 and up – Dan',
+   'Coaching matters U9 and younger – to be set at the clinic',
+   'Everything else – Petra. She passes it on when needed: Oves, Martin, accountant, groundskeeper.'],
   poslani:['A regular meeting of all club coaches','Setting the club’s direction','Sharing key information','Inspiring each other'],
   info:[
    'KIS – club information system: attendance for players and assistants, contacts',
@@ -1350,7 +1364,7 @@ function rich(t,bold){let h=esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace
 function boldHtml(t){const i=t.indexOf(' – ');return i>0?'<b>'+esc(t.slice(0,i))+'</b>'+esc(t.slice(i)):esc(t)}
 
 /* ================= MOVED MARKERS ================= */
-const LIST_LABEL={areal:'Facility',vybaveni:'Equipment',hriste:'Field and repairs',akce_pov:'Required events',akce_nep:'Optional events',ceny:'Recommended prices',posilovna:'Gym, hall, dome',mail:'Equipment – process',
+const LIST_LABEL={areal:'Facility',vybaveni:'Equipment',hriste:'Field and repairs',akce_pov:'Required events',akce_nep:'Optional events',ceny:'Recommended prices',kontakty:'Who to ask',posilovna:'Gym, hall, dome',mail:'Equipment – process',
   hc:'Head coach',asist:'Assistant',mimo:'At Hroch and away',zdravi:'Health and safety',vsichni:'All coaches',
   poslani:'Purpose',info:'Where we get information',reditel:'Sports director',fungovalo:'Working',zlepsit:'To improve',parkoviste:'Parked'};
 function movedBadge(from,onClear){

@@ -336,6 +336,10 @@ iframe.drive{width:100%;height:460px;border:0;border-radius:8px;background:#F5F8
   .padd{grid-template-columns:1fr}
   .timer{right:10px;bottom:10px}
 }
+.who-card{border-left:8px solid var(--sky)}
+.who-card .elist{columns:2;column-gap:40px}
+.who-card .elist li{break-inside:avoid;border-top:0;border-bottom:1px solid #EEF0F2}
+@media (max-width:900px){.who-card .elist{columns:1}}
 textarea.notes{width:100%;min-height:120px;border:2px dashed var(--line);border-radius:10px;padding:12px 16px;background:#fff;color:var(--navy);resize:vertical;font-size:19px}
 textarea.notes:focus{outline:none;border-color:var(--navy);border-style:solid}
 
@@ -472,6 +476,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-bet
       <h3 style="margin-top:26px">Zdraví a bezpečí</h3><ul class="elist" data-list="zdravi"></ul>
     </div>
     <div class="card duty all"><h3>Pro všechny trenéry</h3><ul class="elist" data-list="vsichni"></ul></div>
+  </div>
+  <div class="card who-card" style="margin-top:16px">
+    <h3>Na koho se obrátit</h3>
+    <ul class="elist" data-list="kontakty" data-bold="1"></ul>
   </div>
 </div></section>
 
@@ -793,7 +801,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-bet
   <div class="grid g2">
     <div class="card">
       <h3>O čem to bude</h3>
-      <p style="margin:12px 0 0">Prospect program pro offseason a sezónu 2027: komu je určen, co obsahuje a jak navazuje na kategorie.</p>
+      <p style="margin:12px 0 0">Od U15 vybíráme hráče s perspektivou pro extraligu Hrochů: <b>20 hráčů</b> (16 pozičních, 4 nadhazovači). Kratší a častější bloky místo dlouhých tréninků: pálka 5–6× týdně po 45 minutách, k tomu nadhoz s TrackManem a individuální program v posilovně. Zátěž a zranění sledujeme v XPS.</p>
+      <p style="margin:12px 0 0"><a href="https://drive.google.com/file/d/1RdDW5xM3DroZqhtWFB4-298C_EBOq5jj/view" target="_blank" rel="noopener" style="font-weight:800" data-goatcounter-click="prospect-pdf">Celá prezentace (PDF) ↗</a></p>
     </div>
     <div class="card"><h3>Poznámky a otázky z diskuze</h3><textarea class="notes" data-note="daniel" placeholder="Dotazy, rozhodnutí, úkoly…"></textarea></div>
   </div>
@@ -1152,7 +1161,7 @@ const DEFAULT = {
    '**Docházka v KISu** – hráči i asistenti',
    'Úklid hřiště po tréninku, klidně se zapojením hráčů',
    '**Komunikace s rodiči:** nominace, rozdělení týmů, výkonnost a docházka, hroší akce, včasné info o zápasech a turnajích',
-   '**Při své nepřítomnosti** pověří konkrétního asistenta povinnými činnostmi',
+   '**Trénink se koná vždy.** Když hlavní trenér nemůže, zajistí za sebe náhradu a pověří konkrétního asistenta povinnými činnostmi.',
    'Zajistí dost trenérů, když chybí asistenti',
    'V případě potřeby komunikuje s regionálním manažerem a plní jeho požadavky',
    'Zápisy na zápasy v regionu od U13 [[ověřit: co přesně „zápisy“ znamenají]]',
@@ -1177,6 +1186,11 @@ const DEFAULT = {
    'Loajalita ke klubu i k ostatním trenérům',
    'Vzdělávání: nové trendy, technologie',
    'Pořádek'],
+  kontakty:[
+   'Sportovní věci U10–U13 – Kuca',
+   'Sportovní věci U15 a starší – Dan',
+   'Sportovní věci U9 a mladší – doplníme na klinice',
+   'Ostatní požadavky a dotazy – Petra. Podle potřeby předá dál: Oves, Martin, účetní, správce.'],
   poslani:['Pravidelné setkání všech trenérů klubu','Nastavení klubového směřování','Výměna klíčových informací','Vzájemná inspirace'],
   info:[
    'KIS – klubový informační systém: docházka hráčů i asistentů, kontakty',
@@ -1350,7 +1364,7 @@ function rich(t,bold){let h=esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace
 function boldHtml(t){const i=t.indexOf(' – ');return i>0?'<b>'+esc(t.slice(0,i))+'</b>'+esc(t.slice(i)):esc(t)}
 
 /* ================= MOVED MARKERS ================= */
-const LIST_LABEL={areal:'Areál',vybaveni:'Vybavení',hriste:'Hřiště a závady',akce_pov:'Povinné akce',akce_nep:'Nepovinné akce',ceny:'Doporučené ceny',posilovna:'Posilovna, hala, nafukovačka',mail:'Vybavení – postup',
+const LIST_LABEL={areal:'Areál',vybaveni:'Vybavení',hriste:'Hřiště a závady',akce_pov:'Povinné akce',akce_nep:'Nepovinné akce',ceny:'Doporučené ceny',kontakty:'Na koho se obrátit',posilovna:'Posilovna, hala, nafukovačka',mail:'Vybavení – postup',
   hc:'Hlavní trenér',asist:'Asistent',mimo:'V areálu i mimo',zdravi:'Zdraví a bezpečí',vsichni:'Pro všechny',
   poslani:'Poslání',info:'Kde bereme informace',reditel:'Sportovní ředitel',fungovalo:'Funguje',zlepsit:'Zlepšit',parkoviste:'Bokem'};
 function movedBadge(from,onClear){
