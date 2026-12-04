@@ -280,6 +280,15 @@ iframe.drive{width:100%;height:460px;border:0;border-radius:8px;background:#F5F8
 .rez-url{font-weight:800;font-size:15px;margin-top:6px}
 .rez-scan{font-size:13px;color:var(--mist);font-weight:700}
 @media (max-width:800px){.rez{grid-template-columns:1fr}}
+.rez-qr{cursor:zoom-in;transition:transform .15s}
+.rez-qr:hover{transform:scale(1.03)}
+.qrov{position:fixed;inset:0;z-index:100;background:rgba(4,28,44,.96);display:none;align-items:center;justify-content:center;cursor:zoom-out}
+.qrov.on{display:flex}
+.qrov-box{background:#fff;border-radius:18px;padding:clamp(18px,3vw,40px);text-align:center;max-width:92vw}
+.qrov-svg svg{width:min(78vh,82vw);height:min(78vh,82vw);display:block;margin:0 auto}
+.qrov-url{font-weight:900;font-style:italic;font-size:clamp(22px,3.4vw,44px);color:var(--navy);margin-top:10px}
+.qrov-t{font-weight:700;font-size:clamp(14px,1.8vw,22px);color:var(--slate)}
+.qrov-x{position:fixed;top:18px;right:22px;background:transparent;border:0;color:#fff;font-size:44px;line-height:1;cursor:pointer}
 textarea.notes{width:100%;min-height:120px;border:2px dashed var(--line);border-radius:10px;padding:12px 16px;background:#fff;color:var(--navy);resize:vertical;font-size:19px}
 textarea.notes:focus{outline:none;border-color:var(--navy);border-style:solid}
 
@@ -488,11 +497,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-bet
   <div class="rez">
     <div class="rez-main">
       <p class="lead" style="margin:0 0 18px">Coaches book free times outside team practices in a shared sheet. No more waiting for a message about when the hall is free.</p>
-      <a class="btn y rez-btn" href="https://docs.google.com/spreadsheets/d/1YRBp7FGW95cABDMdad1ivXqqyTbokv3Bapb-u_JhsAk/edit" target="_blank" rel="noopener" data-goatcounter-click="rezervace-tabulka">Open the booking sheet ↗</a>
+      <a class="btn y rez-btn" href="https://docs.google.com/spreadsheets/d/1HiKJ5sc9foFqBqL-xK0WYGso2LoJiejzMLizg0qYMwI/edit" target="_blank" rel="noopener" data-goatcounter-click="rezervace-tabulka">Open the booking sheet ↗</a>
       <ol class="rez-steps"><li>Open the tab for your week (winter 7 Dec – 31 Mar).</li><li>Type into a white cell: <b>Coach – with whom</b>.</li><li>Grey = team practice, orange = maybe taken (check with Petra).</li><li>Cancelling? Delete your entry. Never overwrite others.</li></ol>
       <p class="rez-cap">Hall 4 · Dome 6 · Gym 4 · Front room 1 booking at a time</p>
     </div>
-    <div class="rez-qr"><svg class="qr" viewBox="0 0 220 220" width="200" height="200" preserveAspectRatio="xMinYMin meet" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <div class="rez-qr" role="button" tabindex="0" title="Click to enlarge" data-goatcounter-click="qr-zvetseni"><svg class="qr" viewBox="0 0 220 220" width="200" height="200" preserveAspectRatio="xMinYMin meet" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
 	<title>...</title>
 	<desc>...</desc>
 	<clipPath id="clip">
@@ -718,7 +727,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-bet
 		</g>
 	</g>
 </svg>
-<div class="rez-url">treneri.hipposbrno.cz/rezervace</div><div class="rez-scan">Scan with your phone</div></div>
+<div class="rez-url">treneri.hipposbrno.cz/rezervace</div><div class="rez-scan">Click to enlarge · Scan with your phone</div></div>
   </div>
 </div></section>
 
@@ -817,6 +826,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-bet
   <span>Hroch sports complex · Brno-Komín</span>
 </div></footer>
 <div class="toast" id="toast"></div>
+<div class="qrov" id="qrov" aria-hidden="true"><button class="qrov-x" title="Close (Esc)">×</button><div class="qrov-box"><div class="qrov-svg"></div><div class="qrov-url">treneri.hipposbrno.cz/rezervace</div><div class="qrov-t">Scan with your phone to book</div></div></div>
 <div class="timer" id="timer">
   <span class="dot"></span>
   <button class="tt" title="Go to program"></button>
@@ -1701,6 +1711,15 @@ function renderAll(){
   document.querySelectorAll('textarea[data-note]').forEach(t=>t.value=S_note(t.dataset.note));
 }
 load();last=content(S);renderAll();updHist();
+/* QR fullscreen */
+{const q=document.querySelector('.rez-qr'),ov=document.getElementById('qrov');
+ if(q&&ov){ov.querySelector('.qrov-svg').innerHTML=q.querySelector('svg').outerHTML;
+  const open=()=>{ov.classList.add('on');ov.setAttribute('aria-hidden','false');try{document.documentElement.requestFullscreen&&!document.fullscreenElement&&document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+  const close=()=>{ov.classList.remove('on');ov.setAttribute('aria-hidden','true');try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}};
+  q.addEventListener('click',open);q.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
+  ov.addEventListener('click',close);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contains('on'))close()});
+  document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)ov.classList.remove('on')});}}
+
 document.getElementById('undoBtn').onclick=undo;document.getElementById('redoBtn').onclick=redo;
 </script>
 <script>
