@@ -922,7 +922,10 @@ const DEFAULT = {
   {n:'Patrik Fiala',t:['NAD'],p:'',note:''},
   {n:'John Hussey',t:['NAD'],p:'',note:''},
   {n:'Filip Nevrla',t:['MLA','KON'],p:'',note:''},
-  {n:'Ondřej Navrátil',t:['NAD'],p:'',note:''}
+  {n:'Ondřej Navrátil',t:['NAD'],p:'',note:''},
+  {n:'Daniel Ondroušek',t:['PAL','KON','MEN'],p:'',note:'',lvl:'Czech national team',lic:'2nd class'},
+  {n:'David Fiala',t:['PAL','OF'],p:'',note:'',lvl:'Czech men’s Extraliga',lic:'3rd class'},
+  {n:'Petr Janderka',t:['NAD'],p:'',note:'',lvl:'Czech men’s Extraliga',lic:'2nd class'}
  ],
  cat:'U8'
 };
@@ -961,6 +964,7 @@ function load(){
     if(fresh){ if(d.lists){delete d.lists.fungovalo;delete d.lists.zlepsit;delete d.lists.parkoviste} delete d.cats; delete d.moves; d.v=DEFAULT.v; }
     for(const k in d){ if(k!=='lists'&&k!=='cats'&&k!=='notes') S[k]=d[k]; }
     ['lists','cats','notes'].forEach(k=>{ if(d[k]) for(const j in d[k]) S[k][j]=d[k][j]; });
+    if(d.spec){ DEFAULT.spec.forEach(ds=>{ const m=S.spec.find(x=>x.n===ds.n); if(!m) S.spec.push(clone(ds)); else { if(!m.lvl&&ds.lvl)m.lvl=ds.lvl; if(!m.lic&&ds.lic)m.lic=ds.lic; } }); }
     if(fresh) setTimeout(()=>toast('Curriculum and feedback updated from the survey (20 responses)'),600);
   }catch(e){}
 }
