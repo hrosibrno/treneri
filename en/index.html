@@ -843,6 +843,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-bet
         <button class="btn" id="bkSave" data-goatcounter-click="export-bkSave">Download backup (.json)</button>
         <button class="btn ghost" id="bkLoad">Load backup</button>
         <button class="btn ghost" id="bkReset">Reset to default data</button>
+        <button class="btn ghost" id="bkCopy" data-goatcounter-click="export-bkCopy">Copy backup (text)</button>
         <input type="file" id="bkFile" accept=".json,application/json" hidden>
       </div>
     </div>
@@ -1163,7 +1164,7 @@ const DEFAULT = {
    'Repair log – at the Hroch front desk',
    'vybaveni@hrosibrno.cz – equipment requests',
    'Regional manager – information and requests from the region'],
-  reditel:['Preparing the sports curriculum','Putting coaching staffs together','Supporting coaches: equipment and information','Checking that coaches follow the rules','Communication with coaches and parents'],
+  reditel:['Communication with club management','Preparing the sports curriculum','Putting coaching staffs together','Supporting coaches: equipment and information','Checking that coaches follow the rules','Communication with coaches and parents'],
   fungovalo:[
    'Communication and relationships between coaches, across teams on the big field and with management',
    'Lots of enthusiastic coaches, enough for every team',
@@ -1730,6 +1731,7 @@ document.getElementById('exCsv').onclick=()=>{
   download(`Hrosi-curriculum-${stamp()}.csv`,'﻿'+c,'text/csv');
 };
 document.getElementById('bkSave').onclick=()=>download(`clinic-backup-${stamp()}-${new Date().toTimeString().slice(0,5).replace(':','')}.json`,JSON.stringify(S,null,1),'application/json');
+document.getElementById('bkCopy').onclick=async()=>{const t=JSON.stringify(S);try{await navigator.clipboard.writeText(t);toast('Backup copied – paste it into the chat')}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('Backup copied – paste it into the chat')}catch(_){}ta.remove()}};
 document.getElementById('bkLoad').onclick=()=>document.getElementById('bkFile').click();
 document.getElementById('bkFile').onchange=e=>{
   const f=e.target.files[0];if(!f)return;const r=new FileReader();

@@ -843,6 +843,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-bet
         <button class="btn" id="bkSave" data-goatcounter-click="export-bkSave">Stáhnout zálohu (.json)</button>
         <button class="btn ghost" id="bkLoad">Načíst zálohu</button>
         <button class="btn ghost" id="bkReset">Vrátit výchozí data</button>
+        <button class="btn ghost" id="bkCopy" data-goatcounter-click="export-bkCopy">Kopírovat zálohu (text)</button>
         <input type="file" id="bkFile" accept=".json,application/json" hidden>
       </div>
     </div>
@@ -1163,7 +1164,7 @@ const DEFAULT = {
    'Kniha závad – na recepci areálu',
    'vybaveni@hrosibrno.cz – požadavky na vybavení',
    'Regionální manažer – informace a požadavky z regionu'],
-  reditel:['Příprava sportovní koncepce','Sestavení trenérských týmů','Podpora trenérů: vybavení a informace','Kontrola trenérů: dodržování pravidel','Komunikace s trenéry a s rodiči'],
+  reditel:['Komunikace s vedením klubu','Příprava sportovní koncepce','Sestavení trenérských týmů','Podpora trenérů: vybavení a informace','Kontrola trenérů: dodržování pravidel','Komunikace s trenéry a s rodiči'],
   fungovalo:[
    'Komunikace a vztahy mezi trenéry, i napříč kategoriemi na velkém hřišti a s vedením',
    'Hodně nadšených trenérů, u kategorií je jich dost',
@@ -1730,6 +1731,7 @@ document.getElementById('exCsv').onclick=()=>{
   download(`Koncepce-Hrosi-${stamp()}.csv`,'﻿'+c,'text/csv');
 };
 document.getElementById('bkSave').onclick=()=>download(`klinika-zaloha-${stamp()}-${new Date().toTimeString().slice(0,5).replace(':','')}.json`,JSON.stringify(S,null,1),'application/json');
+document.getElementById('bkCopy').onclick=async()=>{const t=JSON.stringify(S);try{await navigator.clipboard.writeText(t);toast('Záloha zkopírována – vlož ji do chatu')}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('Záloha zkopírována – vlož ji do chatu')}catch(_){}ta.remove()}};
 document.getElementById('bkLoad').onclick=()=>document.getElementById('bkFile').click();
 document.getElementById('bkFile').onchange=e=>{
   const f=e.target.files[0];if(!f)return;const r=new FileReader();
