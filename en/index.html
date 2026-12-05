@@ -461,13 +461,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-bet
   </div>
   <div class="grid g2" style="margin-top:16px">
     <div class="card"><h3>Foreign coaches</h3><p style="margin:10px 0 0">Test in English (150 questions) and a first-aid course. A club sponsor vouches for the coach and signs off the test.</p></div>
-    <div class="card" style="border-top:8px solid var(--yellow)"><h3>Hroši pays for courses</h3><p style="margin:10px 0 0">Want the 2nd class licence or any other course? We will be really glad you are interested. Message any of us, we will pass it on:</p><p style="margin:10px 0 0;font-weight:800;font-size:22px">Peťa · Martin · Oves · Serhiy · Dan · Kuca</p></div>
+    <div class="card" style="border-top:8px solid var(--yellow)"><h3>Hroši pays for courses</h3><p style="margin:10px 0 0">Want the 2nd class licence or any other course? We will be really glad you are interested. Message any of us, we will pass it on:</p><p style="margin:10px 0 0;font-weight:800;font-size:22px">Peťa · Dvoř · Oves · Serhiy · Dan · Kuca</p></div>
   </div>
 </div></section>
 
 <!-- POVINNOSTI -->
 <section class="s" id="povinnosti"><div class="wrap">
-  <div class="shead"><h2>COACH DUTIES</h2><span class="who">Oves + Martin + Peťa</span></div>
+  <div class="shead"><h2>COACH DUTIES</h2><span class="who">Oves + Dvoř + Peťa</span></div>
   <div class="grid g3">
     <div class="card duty main"><h3>Head coach <span class="n">HC</span></h3><ul class="elist" data-list="hc"></ul></div>
     <div class="card duty asst">
@@ -1144,7 +1144,7 @@ const DEFAULT = {
   posilovna:[
    '**Hroši coaches and players: free**, any morning. Not in the afternoon, that is practice time.',
    '**Guest from outside the club: CZK 200**, only with a club coach. The coach pays and sets their own price with the guest, it is a paid service.',
-   '**Outside coach with our player:** free [[check with Oves]]',
+   '**Outside coach with our player:** CZK 200 or by individual agreement',
    '**Outside coach with an outside kid:** CZK 200 or regular rental [[check with Oves]]',
    '**Always sign up in the schedule**, so we know who is there',
    '**We support young coaches** who want to run their own sessions. Always agree with Oves first.'],
@@ -1153,7 +1153,7 @@ const DEFAULT = {
    '**U13–U15:** [[to fill in]]',
    '**U18 and adults:** [[to fill in]]',
    'In practice some sessions cost around CZK 1,000. Where is the cap and what does the club recommend? [[to discuss]]'],
-  mail:['You write what would help and for which team.','Martin makes a list once a week.','He checks whether the club already has it.','Cheap, simple things he orders. Pricier items we discuss together.'],
+  mail:['You write what would help and for which team.','Dvoř makes a list once a week.','He checks whether the club already has it.','Cheap, simple things he orders. Pricier items we discuss together.'],
   hc:[
    '**Plans practice**',
    '**Arrives at least 15 minutes** before practice',
@@ -1164,12 +1164,12 @@ const DEFAULT = {
    '**Practice always goes ahead.** When the head coach can’t make it, they arrange a substitute and hand the required tasks to a named assistant.',
    'Makes sure there are enough coaches when assistants are missing',
    'When needed, communicates with the regional manager and handles their requests',
-   'Game scoresheets in the region from U13 [[check: what exactly this means]]',
+   'Official game scoresheets in MyBallClub for regional games from U13',
    'Actively involves assistants in practice [[new, from the survey]]'],
   asist:[
    '**Works with the head coach** and follows their instructions',
    '**Reports absence in time**',
-   'Arrives 10–15 min before practice, 5 min at the latest [[check: last year this applied to everyone]]'],
+   'Arrives 10–15 min before practice, 5 min at the latest'],
   mimo:['One coach is always the last to leave'],
   zdravi:[
    'The coach is responsible for players’ health and equipment [[add: injuries, first-aid kit, handing kids to parents]]',
@@ -1190,7 +1190,7 @@ const DEFAULT = {
    'Coaching matters U10–U13 – Kuca',
    'Coaching matters U15 and up – Dan',
    'Coaching matters U9 and younger – to be set at the clinic',
-   'Everything else – Petra. She passes it on when needed: Oves, Martin, accountant, groundskeeper.'],
+   'Everything else – Petra. She passes it on when needed: Oves, Dvoř, accountant, groundskeeper.'],
   poslani:['A regular meeting of all club coaches','Setting the club’s direction','Sharing key information','Inspiring each other'],
   info:[
    'KIS – club information system: attendance for players and assistants, contacts',
@@ -1199,7 +1199,7 @@ const DEFAULT = {
    'baseball.cz/nbp/documents – ČBA coaching materials, interesting but not updated for a while',
    'vybaveni@hrosibrno.cz – equipment requests',
    'Repair log – at the Hroch front desk',
-   'Psychologie výkonu – online youth coaching course (2025, in Czech). The club has access, ask Martin.',
+   'Psychologie výkonu – online youth coaching course (2025, in Czech). The club has access, ask Dvoř.',
    'Websites – hrosibrno.cz and sporthroch.cz'],
   reditel:[
    'Preparing the sports curriculum',
@@ -1251,9 +1251,9 @@ const DEFAULT = {
  program:[
   ['14:00','Departure from Hroch','','','soft'],
   ['~16:00','Arrival, check-in','','','soft'],
-  ['16:30','Opening','Martin','10 min','hl'],
-  ['16:40','Why we are here, who we are, where we get information','Martin','20 min',''],
-  ['17:00','Education, duties, dates, equipment','Oves + Martin + Peťa','30 min',''],
+  ['16:30','Opening','Oves + Dvoř','10 min','hl'],
+  ['16:40','Why we are here, who we are, where we get information','Oves','20 min',''],
+  ['17:00','Education, duties, dates, equipment','Oves + Dvoř','30 min',''],
   ['17:30','What you told us','everyone','20 min',''],
   ['17:50','Prospect program','Daniel Ondroušek','15 + 15 min','hl'],
   ['18:20','Break','','10 min','soft'],
@@ -1261,7 +1261,7 @@ const DEFAULT = {
   ['19:30','Dinner: goulash','','30 min','soft'],
   ['20:00','Who to follow on social media','John Hussey','15 min','hl'],
   ['20:15','Curriculum II: U13–Men, parked topics','everyone','75 min','hl'],
-  ['21:30','Wrap-up, next steps, output','Martin','15 min',''],
+  ['21:30','Wrap-up, next steps, output','Dvoř','15 min',''],
   ['21:45','Open discussion','','','soft']
  ],
  v:2,
@@ -1311,6 +1311,8 @@ const INSP_MAP = {U6:['U7','U5'],U7:['U7','U7'],U8:['U9','U9'],U9:['U9','U9'],U1
 const KEY='hb-klinika-2026-en';
 let S;
 function clone(o){return JSON.parse(JSON.stringify(o))}
+const FIX=[["S", "Peťa · Martin · Oves", "Peťa · Dvoř · Oves"], ["S", "Martin makes a list once a week.", "Dvoř makes a list once a week."], ["S", "when needed: Oves, Martin, accountant", "when needed: Oves, Dvoř, accountant"], ["S", "ask Martin.", "ask Dvoř."], ["P", "Opening", "Martin", "Oves + Dvoř"], ["P", "Why we are here, who we are, where we get information", "Martin", "Oves"], ["P", "Education, duties, dates, equipment", "Oves + Martin + Peťa", "Oves + Dvoř"], ["P", "Wrap-up, next steps, output", "Martin", "Dvoř"], ["S", "**Outside coach with our player:** free [[check with Oves]]", "**Outside coach with our player:** CZK 200 or by individual agreement"], ["S", "Game scoresheets in the region from U13 [[check: what exactly this means]]", "Official game scoresheets in MyBallClub for regional games from U13"], ["S", "Arrives 10–15 min before practice, 5 min at the latest [[check: last year this applied to everyone]]", "Arrives 10–15 min before practice, 5 min at the latest"]];
+function applyFix(){FIX.forEach(f=>{if(f[0]==='P'){(S.program||[]).forEach(r=>{if(r[1]===f[1]&&r[2]===f[2])r[2]=f[3]})}else{for(const k in S.lists){S.lists[k]=S.lists[k].map(x=>typeof x==='string'?x.split(f[1]).join(f[2]):x)}}})}
 function load(){
   S=clone(DEFAULT);
   try{
@@ -1321,6 +1323,7 @@ function load(){
     for(const k in d){ if(k!=='lists'&&k!=='cats'&&k!=='notes') S[k]=d[k]; }
     ['lists','cats','notes'].forEach(k=>{ if(d[k]) for(const j in d[k]) S[k][j]=d[k][j]; });
     if(d.spec){ DEFAULT.spec.forEach(ds=>{ const m=S.spec.find(x=>x.n===ds.n); if(!m) S.spec.push(clone(ds)); else { if(!m.lvl&&ds.lvl)m.lvl=ds.lvl; if(!m.lic&&ds.lic)m.lic=ds.lic; } }); }
+    applyFix();
     if(fresh) setTimeout(()=>toast('Curriculum and feedback updated from the survey (20 responses)'),600);
   }catch(e){}
 }

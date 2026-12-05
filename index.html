@@ -461,13 +461,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-bet
   </div>
   <div class="grid g2" style="margin-top:16px">
     <div class="card"><h3>Zahraniční trenéři</h3><p style="margin:10px 0 0">Test v angličtině (150 otázek) a kurz první pomoci. Klubový garant za trenéra ručí a podepisuje test.</p></div>
-    <div class="card" style="border-top:8px solid var(--yellow)"><h3>Školení hradí Hroši</h3><p style="margin:10px 0 0">Chcete 2. třídu nebo jiné školení či vzdělávání? Budeme strašně rádi za zájem a aktivitu. Napište komukoli z nás, všichni to předají dál:</p><p style="margin:10px 0 0;font-weight:800;font-size:22px">Peťa · Martin · Oves · Serhiy · Dan · Kuca</p></div>
+    <div class="card" style="border-top:8px solid var(--yellow)"><h3>Školení hradí Hroši</h3><p style="margin:10px 0 0">Chcete 2. třídu nebo jiné školení či vzdělávání? Budeme strašně rádi za zájem a aktivitu. Napište komukoli z nás, všichni to předají dál:</p><p style="margin:10px 0 0;font-weight:800;font-size:22px">Peťa · Dvoř · Oves · Serhiy · Dan · Kuca</p></div>
   </div>
 </div></section>
 
 <!-- POVINNOSTI -->
 <section class="s" id="povinnosti"><div class="wrap">
-  <div class="shead"><h2>POVINNOSTI TRENÉRŮ</h2><span class="who">Oves + Martin + Peťa</span></div>
+  <div class="shead"><h2>POVINNOSTI TRENÉRŮ</h2><span class="who">Oves + Dvoř + Peťa</span></div>
   <div class="grid g3">
     <div class="card duty main"><h3>Hlavní trenér <span class="n">HC</span></h3><ul class="elist" data-list="hc"></ul></div>
     <div class="card duty asst">
@@ -1144,7 +1144,7 @@ const DEFAULT = {
   posilovna:[
    '**Trenéři a hráči Hrochů: zdarma**, kdykoli dopoledne. Odpoledne ne, to jsou tréninky.',
    '**Host mimo klub: 200 Kč**, jen s trenérem z klubu. Platí trenér a s hostem si domluví vlastní cenu, je to komerční služba.',
-   '**Trenér zvenku s naším hráčem:** zdarma [[ověřit s Ovesem]]',
+   '**Trenér zvenku s naším hráčem:** 200 Kč nebo podle individuální dohody',
    '**Trenér zvenku s cizím dítětem:** 200 Kč nebo běžný pronájem [[ověřit s Ovesem]]',
    '**Vždy se zapsat do rozpisu**, ať o sobě víme',
    '**Mladé trenéry podpoříme**, když chtějí vést vlastní tréninky. Vždy předem domluvit s Ovesem.'],
@@ -1153,7 +1153,7 @@ const DEFAULT = {
    '**U13–U15:** [[doplnit]]',
    '**U18 a dospělí:** [[doplnit]]',
    'Reálně se některé lekce pohybují kolem 1 000 Kč. Kde je strop a co klub doporučí? [[k diskuzi]]'],
-  mail:['Napíšete, co by se hodilo a pro kterou kategorii.','Martin jednou týdně udělá soupis.','Ověří, jestli to už v klubu nemáme.','Levné a jednoduché věci zařídí a objedná. U dražších to společně zvážíme.'],
+  mail:['Napíšete, co by se hodilo a pro kterou kategorii.','Dvoř jednou týdně udělá soupis.','Ověří, jestli to už v klubu nemáme.','Levné a jednoduché věci zařídí a objedná. U dražších to společně zvážíme.'],
   hc:[
    '**Příprava tréninku**',
    '**Příchod min. 15 minut** před začátkem tréninku',
@@ -1164,12 +1164,12 @@ const DEFAULT = {
    '**Trénink se koná vždy.** Když hlavní trenér nemůže, zajistí za sebe náhradu a pověří konkrétního asistenta povinnými činnostmi.',
    'Zajistí dost trenérů, když chybí asistenti',
    'V případě potřeby komunikuje s regionálním manažerem a plní jeho požadavky',
-   'Zápisy na zápasy v regionu od U13 [[ověřit: co přesně „zápisy“ znamenají]]',
+   'Zápisy z utkání v MyBallClubu (oficiální baseballový zápis) v regionu od U13',
    'Aktivně zapojuje asistenty do tréninku [[nové, z odpovědí]]'],
   asist:[
    '**Spolupracuje s hlavním trenérem** a plní jeho pokyny',
    '**Včas hlásí absenci**',
-   'Příchod 10–15 min před tréninkem, nejpozději 5 min [[ověřit: loni platilo obecně, sjednotit]]'],
+   'Příchod 10–15 min před tréninkem, nejpozději 5 min'],
   mimo:['Jeden z trenérů odchází jako poslední'],
   zdravi:[
    'Trenér odpovídá za zdraví hráčů a za vybavení [[doplnit: úraz, lékárnička, předání dětí]]',
@@ -1190,7 +1190,7 @@ const DEFAULT = {
    'Sportovní věci U10–U13 – Kuca',
    'Sportovní věci U15 a starší – Dan',
    'Sportovní věci U9 a mladší – doplníme na klinice',
-   'Ostatní požadavky a dotazy – Petra. Podle potřeby předá dál: Oves, Martin, účetní, správce.'],
+   'Ostatní požadavky a dotazy – Petra. Podle potřeby předá dál: Oves, Dvoř, účetní, správce.'],
   poslani:['Pravidelné setkání všech trenérů klubu','Nastavení klubového směřování','Výměna klíčových informací','Vzájemná inspirace'],
   info:[
    'KIS – klubový informační systém: docházka hráčů i asistentů, kontakty',
@@ -1199,7 +1199,7 @@ const DEFAULT = {
    'baseball.cz/nbp/documents – metodika ČBA, zajímavé věci, ale delší dobu neaktualizované',
    'vybaveni@hrosibrno.cz – požadavky na vybavení',
    'Kniha závad – na recepci areálu',
-   'Psychologie výkonu – online Kurz pro trenéry mládeže (2025). Klub má přístup, řekněte si Martinovi.',
+   'Psychologie výkonu – online Kurz pro trenéry mládeže (2025). Klub má přístup, řekněte si Dvořovi.',
    'Weby – hrosibrno.cz a sporthroch.cz'],
   reditel:[
    'Příprava sportovní koncepce',
@@ -1251,9 +1251,9 @@ const DEFAULT = {
  program:[
   ['14:00','Odjezd od Hrocha','','','soft'],
   ['~16:00','Příjezd, ubytování','','','soft'],
-  ['16:30','Zahájení','Martin','10 min','hl'],
-  ['16:40','Proč jsme tady, kdo jsme, kde bereme informace','Martin','20 min',''],
-  ['17:00','Vzdělávání, povinnosti, termíny, vybavení','Oves + Martin + Peťa','30 min',''],
+  ['16:30','Zahájení','Oves + Dvoř','10 min','hl'],
+  ['16:40','Proč jsme tady, kdo jsme, kde bereme informace','Oves','20 min',''],
+  ['17:00','Vzdělávání, povinnosti, termíny, vybavení','Oves + Dvoř','30 min',''],
   ['17:30','Co jste nám napsali','všichni','20 min',''],
   ['17:50','Prospect program','Daniel Ondroušek','15 + 15 min','hl'],
   ['18:20','Pauza','','10 min','soft'],
@@ -1261,7 +1261,7 @@ const DEFAULT = {
   ['19:30','Večeře: guláš','','30 min','soft'],
   ['20:00','Co sledovat na sociálních sítích','John Hussey','15 min','hl'],
   ['20:15','Koncepce II: U13–Muži, témata bokem','všichni','75 min','hl'],
-  ['21:30','Shrnutí, další kroky, výstup','Martin','15 min',''],
+  ['21:30','Shrnutí, další kroky, výstup','Dvoř','15 min',''],
   ['21:45','Volná diskuze','','','soft']
  ],
  v:2,
@@ -1311,6 +1311,8 @@ const INSP_MAP = {U6:['U7','U5'],U7:['U7','U7'],U8:['U9','U9'],U9:['U9','U9'],U1
 const KEY='hb-klinika-2026';
 let S;
 function clone(o){return JSON.parse(JSON.stringify(o))}
+const FIX=[["S", "Peťa · Martin · Oves", "Peťa · Dvoř · Oves"], ["S", "Martin jednou týdně udělá soupis.", "Dvoř jednou týdně udělá soupis."], ["S", "předá dál: Oves, Martin, účetní", "předá dál: Oves, Dvoř, účetní"], ["S", "řekněte si Martinovi.", "řekněte si Dvořovi."], ["P", "Zahájení", "Martin", "Oves + Dvoř"], ["P", "Proč jsme tady, kdo jsme, kde bereme informace", "Martin", "Oves"], ["P", "Vzdělávání, povinnosti, termíny, vybavení", "Oves + Martin + Peťa", "Oves + Dvoř"], ["P", "Shrnutí, další kroky, výstup", "Martin", "Dvoř"], ["S", "**Trenér zvenku s naším hráčem:** zdarma [[ověřit s Ovesem]]", "**Trenér zvenku s naším hráčem:** 200 Kč nebo podle individuální dohody"], ["S", "Zápisy na zápasy v regionu od U13 [[ověřit: co přesně „zápisy“ znamenají]]", "Zápisy z utkání v MyBallClubu (oficiální baseballový zápis) v regionu od U13"], ["S", "Příchod 10–15 min před tréninkem, nejpozději 5 min [[ověřit: loni platilo obecně, sjednotit]]", "Příchod 10–15 min před tréninkem, nejpozději 5 min"]];
+function applyFix(){FIX.forEach(f=>{if(f[0]==='P'){(S.program||[]).forEach(r=>{if(r[1]===f[1]&&r[2]===f[2])r[2]=f[3]})}else{for(const k in S.lists){S.lists[k]=S.lists[k].map(x=>typeof x==='string'?x.split(f[1]).join(f[2]):x)}}})}
 function load(){
   S=clone(DEFAULT);
   try{
@@ -1321,6 +1323,7 @@ function load(){
     for(const k in d){ if(k!=='lists'&&k!=='cats'&&k!=='notes') S[k]=d[k]; }
     ['lists','cats','notes'].forEach(k=>{ if(d[k]) for(const j in d[k]) S[k][j]=d[k][j]; });
     if(d.spec){ DEFAULT.spec.forEach(ds=>{ const m=S.spec.find(x=>x.n===ds.n); if(!m) S.spec.push(clone(ds)); else { if(!m.lvl&&ds.lvl)m.lvl=ds.lvl; if(!m.lic&&ds.lic)m.lic=ds.lic; } }); }
+    applyFix();
     if(fresh) setTimeout(()=>toast('Koncepce a odpovědi aktualizovány z tabulky (20 odpovědí)'),600);
   }catch(e){}
 }
