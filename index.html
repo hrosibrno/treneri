@@ -530,10 +530,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-bet
     </div>
     <div class="spec-grid" id="specGrid"></div>
     <div class="addrow" style="max-width:520px"><input id="specAdd" placeholder="+ přidat specialistu (jméno, Enter)"></div>
-    <div class="spec-prices">
-      <h3>Doporučené ceny <span class="who" style="font-size:15px;letter-spacing:.02em;text-transform:none">nastavíme v diskuzi</span></h3>
-      <ul class="elist" data-list="ceny"></ul>
-    </div>
   </div>
 
   <div class="mailbox" style="margin-top:22px">
@@ -835,6 +831,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-bet
 <!-- VYSTUP -->
 <section class="s" id="vystup"><div class="wrap">
   <div class="shead"><h2>VÝSTUP</h2><span class="who">rozeslat všem trenérům</span></div>
+  <div class="card who-card" style="margin-bottom:16px">
+    <h3>Závěry z kliniky · 5. 12. 2026</h3>
+    <ul class="elist" data-list="zavery" data-bold="1"></ul>
+  </div>
   <div class="grid g2">
     <div class="card">
       <h3>Export</h3>
@@ -1147,6 +1147,8 @@ const DEFAULT = {
    '**Trenér zvenku s naším hráčem:** 200 Kč nebo podle individuální dohody',
    '**Trenér zvenku s cizím dítětem:** 200 Kč nebo běžný pronájem [[ověřit s Ovesem]]',
    '**Vždy se zapsat do rozpisu**, ať o sobě víme',
+   'O posilovně by měl vědět **Zrno**',
+   '**Pro individuály se najde prostor navíc**, zhruba 5 hodin',
    '**Mladé trenéry podpoříme**, když chtějí vést vlastní tréninky. Vždy předem domluvit s Ovesem.'],
   ceny:[
    '**Do U11:** max. 500 Kč za lekci',
@@ -1189,8 +1191,16 @@ const DEFAULT = {
   kontakty:[
    'Sportovní věci U10–U13 – Kuca',
    'Sportovní věci U15 a starší – Dan',
-   'Sportovní věci U9 a mladší – doplníme na klinice',
+   'Sportovní věci U9 a mladší – Petra, Martina',
    'Ostatní požadavky a dotazy – Petra. Podle potřeby předá dál: Oves, Dvoř, účetní, správce.'],
+  zavery:[
+   '**Crosscheck:** sportovní ředitel chodí na tréninky kategorií, i v zimní přípravě.',
+   '**Individuální specialisté:** každý uvede kategorie, na které se zaměřuje. Ceny neuvádíme.',
+   '**Google formulář** pro tabulku specialistů pošleme do skupiny trenérů. [[úkol]]',
+   '**Rezervace po sektorech:** nafukovačka střed + klec, hala klec 1 + druhá volná a podobně. [[úprava tabulky]]',
+   '**Prostor pro individuály:** najde se zhruba 5 hodin navíc.',
+   '**Pohyblivá složka:** rozhoduje ředitel. Od U15 výš? [[upřesnit]]',
+   '**Zpětná vazba na trenéry od rodičů:** anonymní systém. Inspirace: hodnocení na Masarykově univerzitě nebo hotové nástroje, nemusíme vymýšlet vlastní.'],
   poslani:['Pravidelné setkání všech trenérů klubu','Nastavení klubového směřování','Výměna klíčových informací','Vzájemná inspirace'],
   info:[
    'KIS – klubový informační systém: docházka hráčů i asistentů, kontakty',
@@ -1200,7 +1210,8 @@ const DEFAULT = {
    'vybaveni@hrosibrno.cz – požadavky na vybavení',
    'Kniha závad – na recepci areálu',
    'Psychologie výkonu – online Kurz pro trenéry mládeže (2025). Klub má přístup, řekněte si Dvořovi.',
-   'Weby – hrosibrno.cz a sporthroch.cz'],
+   'Weby – hrosibrno.cz a sporthroch.cz',
+   'Regionální manažer – informace a požadavky z regionu'],
   reditel:[
    'Příprava sportovní koncepce',
    'Komunikace s vedením klubu',
@@ -1208,6 +1219,7 @@ const DEFAULT = {
    'Podpora trenérů: vybavení a informace',
    'Komunikace s regionálním manažerem a regionem',
    'Kontrola trenérů: dodržování pravidel',
+   '**Crosscheck:** návštěvy tréninků, i v zimní přípravě',
    'Komunikace s trenéry a s rodiči'],
   fungovalo:[
    'Komunikace a vztahy mezi trenéry, i napříč kategoriemi na velkém hřišti a s vedením',
@@ -1230,7 +1242,7 @@ const DEFAULT = {
    'Video a technologie u pálkařů: video, Rapsodo, HitTrax',
    'Jednotné oblečení v hroších barvách. Nejdřív trenéři, pak hráči.',
    'V zimě asi 3 měsíce nejela v hale ani jedna mašina',
-   'Upřímně říkat hráčům a rodičům, jaký je talent a nasazení (od U10). Hroši nabízí hraní pro radost i vrcholový sport.',
+   'Upřímně říkat hráčům a rodičům, jaký je talent a nasazení. Hroši nabízí hraní pro radost i vrcholový sport. Jednat upřímně.',
    'Odměny trenérům za úspěšnou sezónu (turnaj, MČR) jako motivace navíc',
    'Středeční zápasy U23 proti A-týmu místo bullpenu a live AB',
    'Prohru nikdy nesvádět na jednoho hráče. Vždycky jsme tým.'
@@ -1264,24 +1276,25 @@ const DEFAULT = {
   ['21:30','Shrnutí, další kroky, výstup','Dvoř','15 min',''],
   ['21:45','Volná diskuze','','','soft']
  ],
- v:2,
+ v:3,
  prep:location.protocol==='file:',
  timerMini:false,
  timer:null,
  moves:{},
  spec:[
-  {n:'Martin Gieci',t:['NAD'],p:'',note:'',lvl:'Extraliga muži ČR',lic:'3. třída'},
-  {n:'Tomáš Říčný',t:['PAL'],p:'',note:'',lvl:'Reprezentace ČR',lic:'2. třída'},
-  {n:'Patrik Fiala',t:['NAD'],p:'',note:'',lvl:'Univerzita USA/Jap',lic:'Bez licence'},
-  {n:'John Hussey',t:['NAD'],p:'',note:'',lvl:'Profesionální baseball',lic:'3. třída'},
-  {n:'Filip Nevrla',t:['PAL','NAD','KON','MLA'],p:'',note:'',lvl:'První liga ČR',lic:'3. třída'},
-  {n:'Ondřej Navrátil',t:['NAD'],p:'',note:'',lvl:'Reprezentace ČR'},
-  {n:'Daniel Ondroušek',t:['PAL','KON','MEN'],p:'',note:'',lvl:'Reprezentace ČR',lic:'2. třída'},
-  {n:'David Fiala',t:['PAL','OF'],p:'',note:'',lvl:'Extraliga muži ČR',lic:'3. třída'},
-  {n:'Petr Janderka',t:['NAD'],p:'',note:'',lvl:'Extraliga muži ČR',lic:'2. třída'},
-  {n:'Martin Kollár (Zrno)',t:['KON'],p:'',note:'',lvl:'',lic:''},
-  {n:'Martina Hánová',t:['FYZ'],p:'',note:'',lvl:'',lic:''},
-  {n:'Mikuláš Soldán',t:['MLA'],p:'',note:'',lvl:'',lic:''}
+  {n:'Martin Gieci',t:['NAD','KON','FYZ'],p:'',k:'',note:'',lvl:'Extraliga muži ČR',lic:'3. třída'},
+  {n:'Tomáš Říčný',t:['PAL'],p:'',k:'',note:'',lvl:'Reprezentace ČR',lic:'2. třída'},
+  {n:'Patrik Fiala',t:['NAD'],p:'',k:'',note:'',lvl:'Univerzita USA/Jap',lic:'Bez licence'},
+  {n:'John Hussey',t:['NAD'],p:'',k:'',note:'',lvl:'Profesionální baseball',lic:'3. třída'},
+  {n:'Filip Nevrla',t:['KON','MLA'],p:'',k:'',note:'',lvl:'První liga ČR',lic:'3. třída'},
+  {n:'Ondřej Navrátil',t:['NAD'],p:'',k:'',note:'',lvl:'Reprezentace ČR'},
+  {n:'Daniel Ondroušek',t:['PAL','KON','MEN'],p:'',k:'',note:'',lvl:'Reprezentace ČR',lic:'2. třída'},
+  {n:'David Fiala',t:['PAL','OF'],p:'',k:'',note:'',lvl:'Extraliga muži ČR',lic:'3. třída'},
+  {n:'Petr Janderka',t:['NAD'],p:'',k:'',note:'',lvl:'Reprezentace ČR mládež',lic:'2. třída'},
+  {n:'Martin Kollár (Zrno)',t:['KON','FYZ'],p:'',k:'',note:'',lvl:'Extraliga muži ČR',lic:'2. třída'},
+  {n:'Martina Hánová',t:['FYZ'],p:'',k:'',note:'',lvl:'Mládežnické soutěže ČR',lic:''},
+  {n:'Mikuláš Soldán',t:['MLA'],p:'',k:'',note:'',lvl:'První liga ČR',lic:'3. třída'},
+  {n:'Jacques',t:[],p:'',k:'',note:'',lvl:'',lic:''}
  ],
  cat:'U8'
 };
@@ -1318,6 +1331,7 @@ function load(){
   try{
     const raw=localStorage.getItem(KEY); if(!raw)return;
     const d=JSON.parse(raw);
+    if((d.v||1)<3){ ['prep','timerMini'].forEach(k=>{if(k in d)S[k]=d[k]}); try{localStorage.removeItem(KEY+'-hist')}catch(e){} window.__rh=1; try{H.past=[];H.fut=[]}catch(e){} return; }
     const fresh=(d.v||1)<DEFAULT.v;
     if(fresh){ if(d.lists){delete d.lists.fungovalo;delete d.lists.zlepsit;delete d.lists.parkoviste} delete d.cats; delete d.moves; d.v=DEFAULT.v; }
     for(const k in d){ if(k!=='lists'&&k!=='cats'&&k!=='notes') S[k]=d[k]; }
@@ -1332,6 +1346,7 @@ const HKEY=KEY+'-hist', VIEW=['timer','cat','prep','timerMini'];
 function content(o){const c={};for(const k in o)if(!VIEW.includes(k))c[k]=o[k];return JSON.stringify(c)}
 let H={past:[],fut:[]}, last=null;
 try{const h=JSON.parse(localStorage.getItem(HKEY)||'null');if(h&&h.past)H=h}catch(e){}
+if(window.__rh)H={past:[],fut:[]};
 let tSave;
 function commit(){
   clearTimeout(tSave);tSave=null;
@@ -1370,7 +1385,7 @@ function rich(t,bold){let h=esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace
 function boldHtml(t){const i=t.indexOf(' – ');return i>0?'<b>'+esc(t.slice(0,i))+'</b>'+esc(t.slice(i)):esc(t)}
 
 /* ================= MOVED MARKERS ================= */
-const LIST_LABEL={areal:'Areál',vybaveni:'Vybavení',hriste:'Hřiště a závady',akce_pov:'Povinné akce',akce_nep:'Nepovinné akce',ceny:'Doporučené ceny',kontakty:'Na koho se obrátit',posilovna:'Posilovna, hala, nafukovačka',mail:'Vybavení – postup',
+const LIST_LABEL={areal:'Areál',vybaveni:'Vybavení',hriste:'Hřiště a závady',akce_pov:'Povinné akce',akce_nep:'Nepovinné akce',ceny:'Doporučené ceny',zavery:'Závěry z kliniky',kontakty:'Na koho se obrátit',posilovna:'Posilovna, hala, nafukovačka',mail:'Vybavení – postup',
   hc:'Hlavní trenér',asist:'Asistent',mimo:'V areálu i mimo',zdravi:'Zdraví a bezpečí',vsichni:'Pro všechny',
   poslani:'Poslání',info:'Kde bereme informace',reditel:'Sportovní ředitel',fungovalo:'Funguje',zlepsit:'Zlepšit',parkoviste:'Bokem'};
 function movedBadge(from,onClear){
@@ -1685,9 +1700,9 @@ function renderSpec(){
       sel.onchange=()=>{x[k]=sel.value;save();w.classList.toggle('empty',!sel.value)};
       w.appendChild(sel);meta.appendChild(w);
     });
-    const pr=el('div',{class:'sline'},'<span>Přibližná cena</span>');
-    const pv=el('div',{class:'sval',contenteditable:'true','data-ph':'doplnit'});pv.textContent=x.p;
-    pv.addEventListener('input',()=>{x.p=plain(pv);save()});pr.appendChild(pv);
+    const pr=el('div',{class:'sline'},'<span>Kategorie</span>');
+    const pv=el('div',{class:'sval',contenteditable:'true','data-ph':'např. U9–U13'});pv.textContent=x.k||'';
+    pv.addEventListener('input',()=>{x.k=plain(pv);save()});pr.appendChild(pv);
     const nt=el('div',{class:'sline'},'<span>Nabídka</span>');
     const nv=el('div',{class:'sval',contenteditable:'true','data-ph':'co nabízí, kdy, pro koho, kontakt…'});nv.textContent=x.note;
     nv.addEventListener('input',()=>{x.note=plain(nv);save()});nt.appendChild(nv);
@@ -1742,7 +1757,7 @@ function buildMd(){
   if(S.notes.uvod)m+=`## Poznámky z úvodu\n${S.notes.uvod}\n\n`;
   if(S.notes.daniel)m+=`## Prospect program – poznámky\n${S.notes.daniel}\n\n`;
   const sl=x=>[x.t.map(c=>(SPEC.find(s=>s[0]===c)||[,c])[1]).join(', '),x.lvl,x.lic].filter(Boolean).join(' · ');
-  if(S.spec.length)m+=`## Individuální specialisté\n`+S.spec.map(x=>`- ${x.n}${x.t.length?' – '+sl(x):''}${x.p?' · '+x.p:''}${x.note?' · '+x.note:''}`).join('\n')+'\n\n';
+  if(S.spec.length)m+=`## Individuální specialisté\n`+S.spec.map(x=>`- ${x.n}${x.t.length?' – '+sl(x):''}${x.k?' · '+x.k:''}${x.note?' · '+x.note:''}`).join('\n')+'\n\n';
   if(S.profiles.length)m+=`## Co sledovat na sociálních sítích\n`+S.profiles.map(p=>`- ${p.n||''} ${p.u||''}${p.w?' ('+p.w+')':''}`).join('\n')+'\n';
   return m;
 }

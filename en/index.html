@@ -530,10 +530,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-bet
     </div>
     <div class="spec-grid" id="specGrid"></div>
     <div class="addrow" style="max-width:520px"><input id="specAdd" placeholder="+ add specialist (name, Enter)"></div>
-    <div class="spec-prices">
-      <h3>Recommended prices <span class="who" style="font-size:15px;letter-spacing:.02em;text-transform:none">to agree in discussion</span></h3>
-      <ul class="elist" data-list="ceny"></ul>
-    </div>
   </div>
 
   <div class="mailbox" style="margin-top:22px">
@@ -835,6 +831,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-bet
 <!-- VYSTUP -->
 <section class="s" id="vystup"><div class="wrap">
   <div class="shead"><h2>OUTPUT</h2><span class="who">to send to all coaches</span></div>
+  <div class="card who-card" style="margin-bottom:16px">
+    <h3>Clinic outcomes · 5 Dec 2026</h3>
+    <ul class="elist" data-list="zavery" data-bold="1"></ul>
+  </div>
   <div class="grid g2">
     <div class="card">
       <h3>Export</h3>
@@ -1147,6 +1147,8 @@ const DEFAULT = {
    '**Outside coach with our player:** CZK 200 or by individual agreement',
    '**Outside coach with an outside kid:** CZK 200 or regular rental [[check with Oves]]',
    '**Always sign up in the schedule**, so we know who is there',
+   '**Zrno** should know about gym use',
+   '**There is extra room for individual sessions**, about 5 hours',
    '**We support young coaches** who want to run their own sessions. Always agree with Oves first.'],
   ceny:[
    '**Up to U11:** max. CZK 500 per session',
@@ -1189,8 +1191,16 @@ const DEFAULT = {
   kontakty:[
    'Coaching matters U10–U13 – Kuca',
    'Coaching matters U15 and up – Dan',
-   'Coaching matters U9 and younger – to be set at the clinic',
+   'Coaching matters U9 and younger – Petra, Martina',
    'Everything else – Petra. She passes it on when needed: Oves, Dvoř, accountant, groundskeeper.'],
+  zavery:[
+   '**Crosscheck:** the sports director visits team practices, winter training included.',
+   '**Individual specialists:** each lists the age groups they focus on. No prices listed.',
+   '**Google form** for the specialists table goes to the coaches’ group. [[to do]]',
+   '**Booking by sector:** dome centre + cage, hall cage 1 + the other one free, and so on. [[sheet update]]',
+   '**Room for individual sessions:** about 5 extra hours available.',
+   '**Variable pay component:** decided by the director. From U15 up? [[to clarify]]',
+   '**Parent feedback on coaches:** an anonymous system. Ideas: Masaryk University course evaluation or existing tools, no need to build our own.'],
   poslani:['A regular meeting of all club coaches','Setting the club’s direction','Sharing key information','Inspiring each other'],
   info:[
    'KIS – club information system: attendance for players and assistants, contacts',
@@ -1200,7 +1210,8 @@ const DEFAULT = {
    'vybaveni@hrosibrno.cz – equipment requests',
    'Repair log – at the Hroch front desk',
    'Psychologie výkonu – online youth coaching course (2025, in Czech). The club has access, ask Dvoř.',
-   'Websites – hrosibrno.cz and sporthroch.cz'],
+   'Websites – hrosibrno.cz and sporthroch.cz',
+   'Regional manager – information and requests from the region'],
   reditel:[
    'Preparing the sports curriculum',
    'Communication with club management',
@@ -1208,6 +1219,7 @@ const DEFAULT = {
    'Supporting coaches: equipment and information',
    'Communication with the regional manager and the region',
    'Checking that coaches follow the rules',
+   '**Crosscheck:** visits to practices, winter training included',
    'Communication with coaches and parents'],
   fungovalo:[
    'Communication and relationships between coaches, across teams on the big field and with management',
@@ -1230,7 +1242,7 @@ const DEFAULT = {
    'Video and tech for hitters: video, Rapsodo, HitTrax',
    'System-wide uniform in Hroši colours. Coaches first, players second.',
    'In winter no machine in the hall worked for about 3 months',
-   'Be honest with players and parents about talent and effort (from U10). Hroši offers both playing for fun and high-performance sport.',
+   'Be honest with players and parents about talent and effort. Hroši offers both playing for fun and high-performance sport. Act honestly.',
    'Bonuses for coaches after a successful season (tournament, nationals) as extra motivation',
    'Wednesday U23 vs A-team games instead of bullpens and live ABs',
    'Never blame a loss on one player. We are always a team.'
@@ -1264,24 +1276,25 @@ const DEFAULT = {
   ['21:30','Wrap-up, next steps, output','Dvoř','15 min',''],
   ['21:45','Open discussion','','','soft']
  ],
- v:2,
+ v:3,
  prep:location.protocol==='file:',
  timerMini:false,
  timer:null,
  moves:{},
  spec:[
-  {n:'Martin Gieci',t:['NAD'],p:'',note:'',lvl:'Czech men’s Extraliga',lic:'3rd class'},
-  {n:'Tomáš Říčný',t:['PAL'],p:'',note:'',lvl:'Czech national team',lic:'2nd class'},
-  {n:'Patrik Fiala',t:['NAD'],p:'',note:'',lvl:'University USA/Japan',lic:'No licence'},
-  {n:'John Hussey',t:['NAD'],p:'',note:'',lvl:'Professional baseball',lic:'3rd class'},
-  {n:'Filip Nevrla',t:['PAL','NAD','KON','MLA'],p:'',note:'',lvl:'Czech 1st league',lic:'3rd class'},
-  {n:'Ondřej Navrátil',t:['NAD'],p:'',note:'',lvl:'Czech national team'},
-  {n:'Daniel Ondroušek',t:['PAL','KON','MEN'],p:'',note:'',lvl:'Czech national team',lic:'2nd class'},
-  {n:'David Fiala',t:['PAL','OF'],p:'',note:'',lvl:'Czech men’s Extraliga',lic:'3rd class'},
-  {n:'Petr Janderka',t:['NAD'],p:'',note:'',lvl:'Czech men’s Extraliga',lic:'2nd class'},
-  {n:'Martin Kollár (Zrno)',t:['KON'],p:'',note:'',lvl:'',lic:''},
-  {n:'Martina Hánová',t:['FYZ'],p:'',note:'',lvl:'',lic:''},
-  {n:'Mikuláš Soldán',t:['MLA'],p:'',note:'',lvl:'',lic:''}
+  {n:'Martin Gieci',t:['NAD','KON','FYZ'],p:'',k:'',note:'',lvl:'Czech men’s Extraliga',lic:'3rd class'},
+  {n:'Tomáš Říčný',t:['PAL'],p:'',k:'',note:'',lvl:'Czech national team',lic:'2nd class'},
+  {n:'Patrik Fiala',t:['NAD'],p:'',k:'',note:'',lvl:'University USA/Japan',lic:'No licence'},
+  {n:'John Hussey',t:['NAD'],p:'',k:'',note:'',lvl:'Professional baseball',lic:'3rd class'},
+  {n:'Filip Nevrla',t:['KON','MLA'],p:'',k:'',note:'',lvl:'Czech 1st league',lic:'3rd class'},
+  {n:'Ondřej Navrátil',t:['NAD'],p:'',k:'',note:'',lvl:'Czech national team'},
+  {n:'Daniel Ondroušek',t:['PAL','KON','MEN'],p:'',k:'',note:'',lvl:'Czech national team',lic:'2nd class'},
+  {n:'David Fiala',t:['PAL','OF'],p:'',k:'',note:'',lvl:'Czech men’s Extraliga',lic:'3rd class'},
+  {n:'Petr Janderka',t:['NAD'],p:'',k:'',note:'',lvl:'Czech youth national team',lic:'2nd class'},
+  {n:'Martin Kollár (Zrno)',t:['KON','FYZ'],p:'',k:'',note:'',lvl:'Czech men’s Extraliga',lic:'2nd class'},
+  {n:'Martina Hánová',t:['FYZ'],p:'',k:'',note:'',lvl:'Czech youth competitions',lic:''},
+  {n:'Mikuláš Soldán',t:['MLA'],p:'',k:'',note:'',lvl:'Czech 1st league',lic:'3rd class'},
+  {n:'Jacques',t:[],p:'',k:'',note:'',lvl:'',lic:''}
  ],
  cat:'U8'
 };
@@ -1318,6 +1331,7 @@ function load(){
   try{
     const raw=localStorage.getItem(KEY); if(!raw)return;
     const d=JSON.parse(raw);
+    if((d.v||1)<3){ ['prep','timerMini'].forEach(k=>{if(k in d)S[k]=d[k]}); try{localStorage.removeItem(KEY+'-hist')}catch(e){} window.__rh=1; try{H.past=[];H.fut=[]}catch(e){} return; }
     const fresh=(d.v||1)<DEFAULT.v;
     if(fresh){ if(d.lists){delete d.lists.fungovalo;delete d.lists.zlepsit;delete d.lists.parkoviste} delete d.cats; delete d.moves; d.v=DEFAULT.v; }
     for(const k in d){ if(k!=='lists'&&k!=='cats'&&k!=='notes') S[k]=d[k]; }
@@ -1332,6 +1346,7 @@ const HKEY=KEY+'-hist', VIEW=['timer','cat','prep','timerMini'];
 function content(o){const c={};for(const k in o)if(!VIEW.includes(k))c[k]=o[k];return JSON.stringify(c)}
 let H={past:[],fut:[]}, last=null;
 try{const h=JSON.parse(localStorage.getItem(HKEY)||'null');if(h&&h.past)H=h}catch(e){}
+if(window.__rh)H={past:[],fut:[]};
 let tSave;
 function commit(){
   clearTimeout(tSave);tSave=null;
@@ -1370,7 +1385,7 @@ function rich(t,bold){let h=esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace
 function boldHtml(t){const i=t.indexOf(' – ');return i>0?'<b>'+esc(t.slice(0,i))+'</b>'+esc(t.slice(i)):esc(t)}
 
 /* ================= MOVED MARKERS ================= */
-const LIST_LABEL={areal:'Facility',vybaveni:'Equipment',hriste:'Field and repairs',akce_pov:'Required events',akce_nep:'Optional events',ceny:'Recommended prices',kontakty:'Who to ask',posilovna:'Gym, hall, dome',mail:'Equipment – process',
+const LIST_LABEL={areal:'Facility',vybaveni:'Equipment',hriste:'Field and repairs',akce_pov:'Required events',akce_nep:'Optional events',ceny:'Recommended prices',zavery:'Clinic outcomes',kontakty:'Who to ask',posilovna:'Gym, hall, dome',mail:'Equipment – process',
   hc:'Head coach',asist:'Assistant',mimo:'At Hroch and away',zdravi:'Health and safety',vsichni:'All coaches',
   poslani:'Purpose',info:'Where we get information',reditel:'Sports director',fungovalo:'Working',zlepsit:'To improve',parkoviste:'Parked'};
 function movedBadge(from,onClear){
@@ -1685,9 +1700,9 @@ function renderSpec(){
       sel.onchange=()=>{x[k]=sel.value;save();w.classList.toggle('empty',!sel.value)};
       w.appendChild(sel);meta.appendChild(w);
     });
-    const pr=el('div',{class:'sline'},'<span>Approx. price</span>');
-    const pv=el('div',{class:'sval',contenteditable:'true','data-ph':'to fill in'});pv.textContent=x.p;
-    pv.addEventListener('input',()=>{x.p=plain(pv);save()});pr.appendChild(pv);
+    const pr=el('div',{class:'sline'},'<span>Age groups</span>');
+    const pv=el('div',{class:'sval',contenteditable:'true','data-ph':'e.g. U9–U13'});pv.textContent=x.k||'';
+    pv.addEventListener('input',()=>{x.k=plain(pv);save()});pr.appendChild(pv);
     const nt=el('div',{class:'sline'},'<span>Offer</span>');
     const nv=el('div',{class:'sval',contenteditable:'true','data-ph':'what, when, for whom, contact…'});nv.textContent=x.note;
     nv.addEventListener('input',()=>{x.note=plain(nv);save()});nt.appendChild(nv);
@@ -1742,7 +1757,7 @@ function buildMd(){
   if(S.notes.uvod)m+=`## Notes from the intro\n${S.notes.uvod}\n\n`;
   if(S.notes.daniel)m+=`## Prospect program – notes\n${S.notes.daniel}\n\n`;
   const sl=x=>[x.t.map(c=>(SPEC.find(s=>s[0]===c)||[,c])[1]).join(', '),x.lvl,x.lic].filter(Boolean).join(' · ');
-  if(S.spec.length)m+=`## Individual specialists\n`+S.spec.map(x=>`- ${x.n}${x.t.length?' – '+sl(x):''}${x.p?' · '+x.p:''}${x.note?' · '+x.note:''}`).join('\n')+'\n\n';
+  if(S.spec.length)m+=`## Individual specialists\n`+S.spec.map(x=>`- ${x.n}${x.t.length?' – '+sl(x):''}${x.k?' · '+x.k:''}${x.note?' · '+x.note:''}`).join('\n')+'\n\n';
   if(S.profiles.length)m+=`## Who to follow on social media\n`+S.profiles.map(p=>`- ${p.n||''} ${p.u||''}${p.w?' ('+p.w+')':''}`).join('\n')+'\n';
   return m;
 }
